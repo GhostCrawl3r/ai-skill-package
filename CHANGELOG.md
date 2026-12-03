@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-03
+
+### Changed
+
+- Published from GitHub Actions with npm provenance.
+- README: images use repository-relative paths, and the license and install-size badges replace ones that showed "not found" on npm.
+- Packaged files use LF line endings.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added
@@ -18,5 +26,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Windows support: real symlinks with Developer Mode, junctions and stub files without it.
 - Eleven starter skills: humanizer, grill-me, handoff, spec, plan, build, token-efficiency, compress-prompt, brevity, stay-on-topic, testing.
 
-[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/GhostCrawl3r/ai-skill-package/releases/tag/v1.0.0
