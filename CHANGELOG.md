@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-03
+
 ### Added
 
 - `update` now updates starter skills too, so `npx ai-skill-master@latest update` brings a project set up with any older version up to date. Unedited starter skills are updated after a diff; edited ones are kept unless you confirm or pass `--force` (the old copy goes to backup). This works for existing projects as well, because the package ships fingerprints of every released starter skill (`templates/skills-history.json`).
@@ -58,7 +60,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Windows support: real symlinks with Developer Mode, junctions and stub files without it.
 - Eleven starter skills: humanizer, grill-me, handoff, spec, plan, build, token-efficiency, compress-prompt, brevity, stay-on-topic, testing.
 
-[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.1...v1.0.2
