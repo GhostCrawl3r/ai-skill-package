@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - Six starter skills: `safe-actions` (always-on and pre-selected: asks before destructive or hard-to-undo actions and never commits or prints secrets), `debug` (reproduce, one hypothesis at a time, root-cause fix, regression test), `review` (diff and PR review ranked by severity), `security-review`, `learn` (saves corrections as one-line lessons in `AGENTS.md`) and `explain-codebase` (maps an unfamiliar repo and offers to save a summary to `AGENTS.md`).
@@ -46,7 +48,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Windows support: real symlinks with Developer Mode, junctions and stub files without it.
 - Eleven starter skills: humanizer, grill-me, handoff, spec, plan, build, token-efficiency, compress-prompt, brevity, stay-on-topic, testing.
 
-[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.0...v1.0.1
