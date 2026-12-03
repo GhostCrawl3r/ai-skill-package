@@ -5,12 +5,12 @@
 <h3>Write your AI instructions once. Claude Code, Cursor, Copilot, Gemini and Codex all follow them.</h3>
 
 [![npm version](https://img.shields.io/npm/v/ai-skill-master?color=7f5af0&logo=npm&label=npm)](https://www.npmjs.com/package/ai-skill-master)
-[![npm downloads](https://img.shields.io/npm/dw/ai-skill-master?color=2cb67d&label=downloads)](https://www.npmjs.com/package/ai-skill-master)
+[![install size](https://img.shields.io/npm/unpacked-size/ai-skill-master?color=2cb67d&label=install%20size)](https://www.npmjs.com/package/ai-skill-master?activeTab=code)
 [![CI](https://img.shields.io/github/actions/workflow/status/GhostCrawl3r/ai-skill-package/ci.yml?branch=main&label=CI&logo=github)](https://github.com/GhostCrawl3r/ai-skill-package/actions/workflows/ci.yml)
 [![npm provenance](https://img.shields.io/badge/npm-provenance-00b4d8?logo=npm)](https://docs.npmjs.com/generating-provenance-statements)
 [![Socket](https://socket.dev/api/badge/npm/package/ai-skill-master)](https://socket.dev/npm/package/ai-skill-master)
 <br>
-[![License: MIT](https://img.shields.io/npm/l/ai-skill-master?color=blue)](LICENSE)
+[![License: MIT](https://img.shields.io/github/license/GhostCrawl3r/ai-skill-package?color=blue)](LICENSE)
 [![Node](https://img.shields.io/node/v/ai-skill-master?logo=node.js&logoColor=white&color=339933)](https://nodejs.org)
 [![install scripts: none](https://img.shields.io/badge/install%20scripts-none-2cb67d)](#security)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](tsconfig.json)
