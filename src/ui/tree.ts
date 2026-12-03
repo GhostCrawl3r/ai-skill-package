@@ -59,6 +59,9 @@ export function renderTree(entries: TreeEntry[]): string {
     if (entry.tag === 'link' && node.tag === 'backup') {
       node.tag = 'link';
       node.note = `${entry.note} (original backed up)`;
+    } else if (entry.tag === 'new' && node.tag === 'backup' && node.children.size === 0) {
+      node.tag = 'update';
+      node.note = 'original backed up';
     } else if (!node.tag || entry.tag === 'link') {
       node.tag = entry.tag;
       node.note = entry.note;

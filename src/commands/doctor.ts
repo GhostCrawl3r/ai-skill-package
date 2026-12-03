@@ -1,10 +1,11 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { extractManagedBlock, hasManagedBlock, renderManagedBlock } from '../agents-md.js';
+import { analyzeAgentsMd, extractManagedBlock, hasManagedBlock, renderManagedBlock } from '../agents-md.js';
 import { loadInstalled } from '../catalog.js';
 import { AGENTS_MD, SKILLS_DIR } from '../constants.js';
 import { makeCtx, type GlobalOptions } from '../context.js';
 import { planWithPrompts, reviewAndApply } from '../flow.js';
+import { unflaggedRules } from '../setup.js';
 import { hashFiles, pathKind, readText, readTree } from '../fs-safe.js';
 import { detectLinkedTools, inspectLink, type LinkState } from '../links.js';
 import { validateSkill } from '../skill-format.js';
@@ -52,6 +53,15 @@ export async function diagnose(root: string): Promise<DoctorReport> {
     const current = extractManagedBlock(agents.replace(/\r\n/g, '\n'));
     if (current !== expected) add('warn', 'AGENTS.md', 'The skills list in AGENTS.md is out of date.', true);
     else add('ok', 'AGENTS.md', 'AGENTS.md lists every installed skill.');
+  }
+  if (agents !== null) {
+    const analysis = analyzeAgentsMd(agents);
+    for (const heading of analysis.overlapping) {
+      add('warn', 'AGENTS.md', `Your "## ${heading}" section repeats what the generated block lists, so agents see it twice.`, true);
+    }
+    for (const id of unflaggedRules(analysis, new Map(installed.map((s) => [s.id, s])))) {
+      add('warn', `skill ${id}`, 'AGENTS.md lists it as an always-on rule, but its SKILL.md has no `metadata.always-on: "true"`, so the generated list treats it as on-demand.', true);
+    }
   }
 
   if (!existsSync(path.join(root, SKILLS_DIR))) add('error', 'skills', `${SKILLS_DIR} does not exist. Run \`asm init\`.`);
@@ -110,13 +120,11 @@ export async function diagnose(root: string): Promise<DoctorReport> {
 export async function doctorCommand(opts: GlobalOptions & { fix?: boolean }, nested = false): Promise<void> {
   const ctx = makeCtx(opts, nested);
   if (!nested) out.intro('Doctor');
-  const report = await diagnose(ctx.root);
-  const lines = report.findings.map((f) => `${ICON[f.level](`${theme.bold(f.area)}: ${f.message}`)}`);
-  out.note(lines.join('\n'), 'Checks');
-
-  const errors = report.findings.filter((f) => f.level === 'error').length;
-  const warns = report.findings.filter((f) => f.level === 'warn').length;
+  let report = await diagnose(ctx.root);
+  const format = (f: Finding) => ICON[f.level](`${theme.bold(f.area)}: ${f.message}`);
+  out.note(report.findings.map(format).join('\n'), 'Checks');
   const fixable = report.findings.some((f) => f.fixable);
+  let fixed = false;
 
   if (opts.fix && fixable) {
     const plan = await planWithPrompts(ctx, { linkTools: report.toolsToRepair });
@@ -125,11 +133,19 @@ export async function doctorCommand(opts: GlobalOptions & { fix?: boolean }, nes
       for (const name of report.staleLockEntries) delete lock.skills[name];
       await queueLockWrite(plan.cs, lock);
     }
-    await reviewAndApply(ctx, plan, 'Fixes');
+    if (await reviewAndApply(ctx, plan, 'Fixes')) {
+      fixed = true;
+      report = await diagnose(ctx.root);
+      const remaining = report.findings.filter((f) => f.level === 'warn' || f.level === 'error');
+      if (remaining.length) out.note(remaining.map(format).join('\n'), 'Still needs attention');
+    }
   } else if (fixable) {
     out.info(`Some issues can be fixed automatically: run ${theme.code('asm doctor --fix')}.`);
   }
 
-  if (!nested) out.outro(errors || warns ? `${errors} error(s), ${warns} warning(s).` : 'All good.');
-  if (errors && !opts.fix) process.exitCode = 1;
+  const errors = report.findings.filter((f) => f.level === 'error').length;
+  const warns = report.findings.filter((f) => f.level === 'warn').length;
+  const summary = errors || warns ? `${errors} error(s), ${warns} warning(s)${fixed ? ' remaining' : ''}.` : fixed ? 'Fixed. All good.' : 'All good.';
+  if (!nested) out.outro(summary);
+  if (errors && !(opts.fix && ctx.dryRun)) process.exitCode = 1;
 }

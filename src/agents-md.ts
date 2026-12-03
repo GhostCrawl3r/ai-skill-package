@@ -109,6 +109,94 @@ function demoteHeadings(md: string): string {
     .join('\n');
 }
 
+interface Section {
+  heading: string;
+  /** Line range [from, to) in the LF-normalized content. */
+  from: number;
+  to: number;
+}
+
+const normalizeHeading = (h: string) => h.toLowerCase().replace(/[^a-z0-9]/g, '');
+const MANAGED_HEADINGS = new Set(['alwaysonrules', 'skills', 'toollinks']);
+const isRulesHeading = (h: string) => normalizeHeading(h).includes('alwayson') || normalizeHeading(h) === 'rules';
+
+/** Level-2 sections outside the managed block and outside code fences. */
+function userSections(lines: string[]): Section[] {
+  const sections: Section[] = [];
+  let inFence = false;
+  let inBlock = false;
+  let current: Section | null = null;
+  const close = (at: number) => {
+    if (current) sections.push({ ...current, to: at });
+    current = null;
+  };
+  lines.forEach((line, i) => {
+    if (line.includes(BLOCK_START)) {
+      close(i);
+      inBlock = true;
+    }
+    if (inBlock) {
+      if (line.includes(BLOCK_END)) inBlock = false;
+      return;
+    }
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    if (inFence) return;
+    const m = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+    if (!m) return;
+    if (m[1]!.length <= 2) close(i);
+    if (m[1]!.length === 2) current = { heading: m[2]!.replace(/[*_`]/g, ''), from: i, to: lines.length };
+  });
+  close(lines.length);
+  return sections;
+}
+
+export interface AgentsAnalysis {
+  /** Headings outside the managed block that the block also writes (e.g. "Skills"). */
+  overlapping: string[];
+  /** Skill names mentioned in "Always-on rules"-style sections outside the managed block. */
+  ruleRefs: string[];
+}
+
+export function analyzeAgentsMd(content: string): AgentsAnalysis {
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  const sections = userSections(lines);
+  const ruleRefs = new Set<string>();
+  for (const s of sections.filter((x) => isRulesHeading(x.heading))) {
+    const text = lines.slice(s.from + 1, s.to).join('\n');
+    const patterns = [/\.agents\/skills\/([a-z0-9-]+)/g, /\*\*([a-z0-9-]+)\*\*/g, /`\/?([a-z0-9-]+)`/g];
+    for (const re of patterns) for (const m of text.matchAll(re)) ruleRefs.add(m[1]!);
+  }
+  return {
+    overlapping: sections.filter((s) => MANAGED_HEADINGS.has(normalizeHeading(s.heading))).map((s) => s.heading),
+    ruleRefs: [...ruleRefs],
+  };
+}
+
+/**
+ * Removes user sections that duplicate the managed block. When there is no block yet,
+ * the first removed section is replaced by empty markers so the block lands in its place.
+ */
+export function removeOverlappingSections(content: string): string {
+  const eol = detectEol(content);
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  const overlapping = userSections(lines).filter((s) => MANAGED_HEADINGS.has(normalizeHeading(s.heading)));
+  if (!overlapping.length) return content;
+  let placeholder = !hasManagedBlock(content);
+  const result: string[] = [];
+  let i = 0;
+  for (const s of overlapping) {
+    result.push(...lines.slice(i, s.from));
+    if (placeholder) {
+      result.push(BLOCK_START, BLOCK_END, '');
+      placeholder = false;
+    }
+    i = s.to;
+  }
+  result.push(...lines.slice(i));
+  const text = result.join('\n');
+  return eol === '\n' ? text : text.replace(/\n/g, eol);
+}
+
 export async function readAgentsTemplate(): Promise<string> {
   return fs.readFile(path.join(TEMPLATES_DIR, AGENTS_MD), 'utf8');
 }

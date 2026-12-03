@@ -129,7 +129,7 @@ your-project/
 
 Links are relative, so they survive moving or cloning the repo. **Edit `AGENTS.md` and `.agents/`, never the links.**
 
-`AGENTS.md` keeps everything you write. AI-Skill-Master only manages the part between two markers, which lists your always-on rules and skills so every agent knows what's available:
+`AGENTS.md` keeps what you write. AI-Skill-Master manages the part between two markers, which lists your always-on rules and skills so every agent knows what's available ([existing lists are handled too](#from-this-repo-automatic)):
 
 ```markdown
 <!-- ai-skill-master:start -->
@@ -231,6 +231,8 @@ When you run `init` in a repo that already has AI tool files, AI-Skill-Master fi
 | `.github/instructions/*.instructions.md` | Skills; `applyTo: "**"` becomes always-on |
 | `.github/prompts/*.prompt.md` | Skills |
 | `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md` | Merged into `AGENTS.md` under a "From …" heading, then replaced by links |
+| Your own `## Always-on rules`, `## Skills` or `## Tool links` sections in `AGENTS.md` | Replaced by the generated list, so nothing is listed twice (the original `AGENTS.md` is backed up; choose "Keep both" to leave them) |
+| Skills your `AGENTS.md` lists as always-on rules | Marked with `metadata.always-on: "true"` so they stay rules |
 
 You choose what to migrate from a checklist grouped by tool. Originals move to `.ai-skill-master/backup/<timestamp>/`, which is added to `.gitignore`, and nothing is deleted. Files from tools you didn't select stay where they are. Run it again any time with:
 
@@ -370,7 +372,7 @@ Run it at the repo root for shared skills. Tools that support nested instruction
 <details>
 <summary><b>Will it overwrite my AGENTS.md or CLAUDE.md?</b></summary>
 
-No. In `AGENTS.md` it only touches the block between its markers. An existing `CLAUDE.md` (or `GEMINI.md`, `.cursorrules`, Copilot instructions) is merged into `AGENTS.md` and backed up before the link replaces it, and only if you agree.
+No. In `AGENTS.md` it manages the block between its markers. The only other change: if you already wrote your own "Always-on rules", "Skills" or "Tool links" section, it offers to replace that section with the generated list so agents don't read it twice, and backs up the original first. An existing `CLAUDE.md` (or `GEMINI.md`, `.cursorrules`, Copilot instructions) is merged into `AGENTS.md` and backed up before the link replaces it, and only if you agree.
 </details>
 
 <details>

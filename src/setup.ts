@@ -2,20 +2,23 @@ import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
+  analyzeAgentsMd,
   appendImportedSection,
   readAgentsTemplate,
+  removeOverlappingSections,
   renderAgentsFromTemplate,
   renderManagedBlock,
   upsertManagedBlock,
+  type AgentsAnalysis,
   type BlockSkill,
 } from './agents-md.js';
 import { loadInstalled, type SkillPayload } from './catalog.js';
-import { ChangeSet, queueGitignoreEntry } from './changes.js';
+import { ChangeSet, queueGitignoreEntry, type Op } from './changes.js';
 import { AGENTS_MD, SKILLS_DIR } from './constants.js';
 import type { DetectedItem } from './detect/index.js';
 import { hashFiles, readText, readTree } from './fs-safe.js';
 import { detectLinkedTools, inspectLink } from './links.js';
-import { readSkillMeta, splitFrontmatter, stringifyFrontmatter } from './skill-format.js';
+import { readSkillMeta, splitFrontmatter, stringifyFrontmatter, withAlwaysOn } from './skill-format.js';
 import { allLinkSpecs, TOOL_IDS, type LinkSpec, type ToolId } from './tools.js';
 
 export interface SetupInput {
@@ -27,6 +30,13 @@ export interface SetupInput {
   onSkillConflict?: 'skip' | 'overwrite';
   /** What to do when a real file or folder sits where a link should go. */
   onLinkConflict?: 'skip' | 'backup';
+  /**
+   * AGENTS.md sections outside the markers that the managed block also writes ("Skills",
+   * "Always-on rules", "Tool links"). Default: replace, with the original backed up.
+   */
+  agentsSections?: 'replace' | 'keep';
+  /** Mark skills that AGENTS.md lists as always-on rules with `metadata.always-on`. Default: true. */
+  markRules?: boolean;
 }
 
 export interface SetupPlan {
@@ -35,6 +45,13 @@ export interface SetupPlan {
   unchanged: string[];
   skipped: string[];
   linkConflicts: LinkSpec[];
+  rulesMarked: string[];
+  sectionsReplaced: string[];
+}
+
+/** Skills that AGENTS.md lists as always-on rules but whose SKILL.md doesn't say so. */
+export function unflaggedRules(analysis: AgentsAnalysis, skills: Map<string, BlockSkill>): string[] {
+  return analysis.ruleRefs.filter((id) => skills.has(id) && !skills.get(id)!.alwaysOn).sort();
 }
 
 export function renamePayload(payload: SkillPayload, name: string): SkillPayload {
@@ -62,7 +79,7 @@ export async function findSkillConflicts(root: string, payloads: SkillPayload[])
 
 export async function planSetup(root: string, input: SetupInput): Promise<SetupPlan> {
   const cs = new ChangeSet(root);
-  const plan: SetupPlan = { cs, written: [], unchanged: [], skipped: [], linkConflicts: [] };
+  const plan: SetupPlan = { cs, written: [], unchanged: [], skipped: [], linkConflicts: [], rulesMarked: [], sectionsReplaced: [] };
   const migrate = input.migrate ?? [];
   const payloads = [...(input.payloads ?? []), ...migrate.flatMap((m) => (m.skill ? [m.skill] : []))];
   const linkTools = input.linkTools ?? [];
@@ -100,7 +117,32 @@ export async function planSetup(root: string, input: SetupInput): Promise<SetupP
   }
 
   // AGENTS.md: keep user content, merge other tools' instructions, refresh the managed block.
-  let agents = (await readText(path.join(root, AGENTS_MD))) ?? renderAgentsFromTemplate(await readAgentsTemplate(), '');
+  const existingAgents = await readText(path.join(root, AGENTS_MD));
+  let agents = existingAgents ?? renderAgentsFromTemplate(await readAgentsTemplate(), '');
+  const analysis = analyzeAgentsMd(agents);
+
+  if (input.markRules !== false) {
+    for (const id of unflaggedRules(analysis, blockSkills)) {
+      const rel = `${SKILLS_DIR}/${id}/SKILL.md`;
+      const pending = cs.ops.find((op): op is Extract<Op, { kind: 'write' }> => op.kind === 'write' && op.path === rel);
+      const md = pending ? pending.content.toString() : await readText(path.join(root, rel));
+      const updated = md === null ? null : withAlwaysOn(md);
+      if (!updated) {
+        cs.warnings.push(`AGENTS.md lists "${id}" as an always-on rule, but its SKILL.md frontmatter couldn't be updated. Add \`metadata.always-on: "true"\` by hand.`);
+        continue;
+      }
+      await cs.write(rel, updated);
+      blockSkills.set(id, { ...blockSkills.get(id)!, alwaysOn: true });
+      plan.rulesMarked.push(id);
+    }
+  }
+
+  if (analysis.overlapping.length && input.agentsSections !== 'keep') {
+    agents = removeOverlappingSections(agents);
+    if (existingAgents !== null) cs.backup(AGENTS_MD);
+    plan.sectionsReplaced = analysis.overlapping;
+  }
+
   for (const item of migrate) if (item.merge) agents = appendImportedSection(agents, item.merge.title, item.merge.body);
   const blockTools = [...new Set([...linkTools, ...(await detectLinkedTools(root))])].sort(
     (a, b) => TOOL_IDS.indexOf(a) - TOOL_IDS.indexOf(b),

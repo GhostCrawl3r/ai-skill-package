@@ -32,6 +32,25 @@ export function stringifyFrontmatter(data: Record<string, unknown>, body: string
   return `---\n${yaml}\n---\n\n${body.replace(/^\s+/, '').trimEnd()}\n`;
 }
 
+/**
+ * Sets `metadata.always-on: "true"`, editing the frontmatter in place so the rest of it
+ * (order, comments, quoting) is kept. Returns null when the frontmatter can't be edited.
+ */
+export function withAlwaysOn(md: string): string | null {
+  const match = FRONTMATTER_RE.exec(md);
+  if (!match) return null;
+  const doc = YAML.parseDocument(match[1]!);
+  if (doc.errors.length) return null;
+  try {
+    doc.setIn(['metadata', 'always-on'], 'true');
+  } catch {
+    return null;
+  }
+  const eol = match[0].includes('\r\n') ? '\r\n' : '\n';
+  const yaml = doc.toString({ lineWidth: 0 }).trimEnd().replace(/\r?\n/g, eol);
+  return `---${eol}${yaml}${eol}---${eol}${md.slice(match[0].length)}`;
+}
+
 export interface SkillMeta {
   name: string;
   description: string;

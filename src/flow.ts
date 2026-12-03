@@ -1,11 +1,13 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { analyzeAgentsMd, type BlockSkill } from './agents-md.js';
 import { loadInstalled, type SkillPayload } from './catalog.js';
 import { applyChanges, type ApplyResult } from './changes.js';
-import { SKILLS_DIR } from './constants.js';
+import { AGENTS_MD, SKILLS_DIR } from './constants.js';
 import type { Ctx } from './context.js';
-import { findSkillConflicts, planSetup, renamePayload, type SetupInput, type SetupPlan } from './setup.js';
-import { validateName } from './skill-format.js';
+import { readText } from './fs-safe.js';
+import { findSkillConflicts, planSetup, renamePayload, unflaggedRules, type SetupInput, type SetupPlan } from './setup.js';
+import { readSkillMeta, validateName } from './skill-format.js';
 import { out, spinner } from './ui/output.js';
 import { confirm, select, text } from './ui/prompts.js';
 import { theme } from './ui/theme.js';
@@ -52,13 +54,44 @@ export async function resolveSkillConflicts(ctx: Ctx, payloads: SkillPayload[]):
   return decisions;
 }
 
+/** Asks how to handle AGENTS.md content that overlaps the managed block. Non-interactive runs keep the defaults. */
+async function askAboutAgentsMd(ctx: Ctx, input: SetupInput): Promise<SetupInput> {
+  if (!ctx.interactive) return input;
+  const agents = await readText(path.join(ctx.root, AGENTS_MD));
+  if (agents === null) return input;
+  const analysis = analyzeAgentsMd(agents);
+  const next = { ...input };
+
+  if (analysis.overlapping.length && next.agentsSections === undefined) {
+    const list = analysis.overlapping.map((h) => theme.code(`## ${h}`)).join(', ');
+    next.agentsSections = await select<'replace' | 'keep'>({
+      message: `AGENTS.md already has ${list}, which the generated skills list also writes. Keeping both lists them twice.`,
+      options: [
+        { value: 'replace', label: 'Replace them with the generated list', hint: 'the original AGENTS.md goes to backup' },
+        { value: 'keep', label: 'Keep both' },
+      ],
+    });
+  }
+
+  const skills = new Map<string, BlockSkill>((await loadInstalled(ctx.root)).map((s) => [s.id, s]));
+  for (const p of input.payloads ?? []) skills.set(p.name, { ...readSkillMeta(p.files['SKILL.md']?.toString('utf8') ?? '', p.name), id: p.name });
+  const unflagged = unflaggedRules(analysis, skills);
+  if (unflagged.length && next.markRules === undefined) {
+    next.markRules = await confirm({
+      message: `AGENTS.md lists ${unflagged.map((id) => theme.code(id)).join(', ')} as always-on rules, but their SKILL.md doesn't. Add \`metadata.always-on: "true"\` so they stay rules?`,
+      initialValue: true,
+    });
+  }
+  return next;
+}
+
 /** Plans the setup and, when real files block links, offers to back them up and re-plans. */
 export async function planWithPrompts(ctx: Ctx, input: SetupInput): Promise<SetupPlan> {
-  const base: SetupInput = {
+  const base: SetupInput = await askAboutAgentsMd(ctx, {
     ...input,
     onSkillConflict: ctx.force ? 'overwrite' : input.onSkillConflict,
     onLinkConflict: ctx.force ? 'backup' : input.onLinkConflict,
-  };
+  });
   let plan = await planSetup(ctx.root, base);
   if (plan.linkConflicts.length && ctx.interactive) {
     const list = plan.linkConflicts.map((s) => `  ${theme.code(s.path)}`).join('\n');
@@ -78,6 +111,16 @@ export async function reviewAndApply(ctx: Ctx, plan: SetupPlan, title = 'Planned
     if (plan.cs.warnings.length) out.info('Nothing to change.');
     else out.success('Everything is already up to date. Nothing to change.');
     return null;
+  }
+  if (plan.sectionsReplaced.length) {
+    const one = plan.sectionsReplaced.length === 1;
+    out.info(
+      `AGENTS.md: replacing your ${plan.sectionsReplaced.map((h) => `"${h}"`).join(' and ')} section${one ? '' : 's'} with the generated list so nothing is listed twice. The original goes to backup.`,
+    );
+  }
+  if (plan.rulesMarked.length) {
+    const one = plan.rulesMarked.length === 1;
+    out.info(`Marking ${plan.rulesMarked.join(', ')} as always-on, because AGENTS.md lists ${one ? 'it as a rule' : 'them as rules'}.`);
   }
   out.note(renderTree(changeSetEntries(plan.cs)), title);
   if (ctx.dryRun) {

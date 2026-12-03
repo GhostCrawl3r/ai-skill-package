@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-03
+
+### Fixed
+
+- `init` no longer lists rules and skills twice when `AGENTS.md` already has its own "Always-on rules", "Skills" or "Tool links" sections. It replaces them with the generated list (the original is backed up), or keeps both if you choose.
+- Skills that `AGENTS.md` lists as always-on rules but whose `SKILL.md` lacks `metadata.always-on` are marked always-on by `init`, and `doctor` warns about them (`--fix` adds the flag). Previously they were demoted to on-demand skills.
+- `doctor --fix` re-runs its checks after fixing and reports what is left, instead of the counts from before the fix.
+- The change preview shows a file that is backed up and rewritten as "~ update (original backed up)".
+
 ## [1.0.1] - 2026-12-03
 
 ### Changed
@@ -26,6 +35,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Windows support: real symlinks with Developer Mode, junctions and stub files without it.
 - Eleven starter skills: humanizer, grill-me, handoff, spec, plan, build, token-efficiency, compress-prompt, brevity, stay-on-topic, testing.
 
-[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/GhostCrawl3r/ai-skill-package/releases/tag/v1.0.0
