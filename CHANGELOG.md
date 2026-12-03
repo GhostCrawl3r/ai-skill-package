@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-03
+
 ### Changed
 
 - Releases require a changelog: `npm version` fails while `[Unreleased]` is empty and moves its entries under the new version, the release workflow refuses to publish a version without a `CHANGELOG.md` section, and pull requests that change `src/`, `templates/` or `package.json` must update `CHANGELOG.md`.
@@ -39,7 +41,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Windows support: real symlinks with Developer Mode, junctions and stub files without it.
 - Eleven starter skills: humanizer, grill-me, handoff, spec, plan, build, token-efficiency, compress-prompt, brevity, stay-on-topic, testing.
 
-[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/GhostCrawl3r/ai-skill-package/releases/tag/v1.0.0
