@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "skills": {
+    "brevity": {
+      "sha256-bcfd81e6cd085a445cc5f4bac9378d6b4727d17af7b09071c4c3fea057840d78": "1.0.0"
+    },
+    "build": {
+      "sha256-c169f4535504bcf8ba7492f914a3ed353d325604c81630b603c13020ed00b9f4": "1.0.0"
+    },
+    "compress-prompt": {
+      "sha256-537ecffbdbff80fa1f9ccadec5c036700044f0af3a978fd720e92b3e3102ad23": "1.0.0"
+    },
+    "debug": {
+      "sha256-ddc1b05a6a658f2ab331760eb7b1bade792ffbefacd94642ddd802183d7f3e05": "1.1.0"
+    },
+    "explain-codebase": {
+      "sha256-e75999e991edff94f790129323988dc4c814dcfb2ec3410afe44c9d529a6110a": "1.1.0"
+    },
+    "grill-me": {
+      "sha256-26dd440cbc806af514b994bbb24651209e6ef5f1b589763a7ec0d659fb287ebb": "1.0.0"
+    },
+    "handoff": {
+      "sha256-634290d70491d147f11063ed74926ddfcb4f041619f7654d885608e269f7c63c": "1.0.0"
+    },
+    "humanizer": {
+      "sha256-9d905c747d6571fd2dd554821d581fb52aea4b9cd4fd422440619aa126afbf4e": "1.0.0"
+    },
+    "learn": {
+      "sha256-d024edb72f702b9c3eb549adba5689412f9c0eeb433b89cfe2a66a640d8c71c0": "1.1.0"
+    },
+    "plan": {
+      "sha256-f07ede60642315fe60d345a8707df3f5761cff9f97906adcfef5eca60029907d": "1.0.0"
+    },
+    "review": {
+      "sha256-92d5b788b26cc20d5316f1727919a4d2910523433536bbdf4634a9e96a4af0be": "1.1.0"
+    },
+    "safe-actions": {
+      "sha256-dc0016683003e077c33bec3525686b60c2be2857d0982184734105ef5337b6e0": "1.1.0"
+    },
+    "security-review": {
+      "sha256-8dff15e0b5dd9f837481200b8bd9ebcfd636b600a3f4fb2e5f2984c52be9acc6": "1.1.0"
+    },
+    "spec": {
+      "sha256-2ab949e57e1d193beea46cf853e52504dc6d933c8a3b0fb6d89024365ea19e59": "1.0.0"
+    },
+    "stay-on-topic": {
+      "sha256-33caaddd3bc5b67b61a4092a3c3cc1b43e000651b06a973b5b847675927ea7d2": "1.0.0"
+    },
+    "testing": {
+      "sha256-23cbf945ac2a265305c3eec93fd85b400690418419b424ef190eebaacb67962f": "1.0.0"
+    },
+    "token-efficiency": {
+      "sha256-d6dfeb5600c6b707e101fb44a98e708ea7293f8e86dc3b4c9442273094fe2e8b": "1.0.0"
+    }
+  }
+}

@@ -31,7 +31,7 @@ AI-Skill-Master writes files into your project and, on `import` and `update`, do
 | Losing your files | Nothing is deleted. Anything replaced (a hand-written `CLAUDE.md`, an edited skill) is moved to `.ai-skill-master/backup/<timestamp>/`, which is added to `.gitignore`. |
 | Surprise changes | Every command shows a file-tree preview first and asks before applying. `--dry-run` writes nothing. |
 | Supply chain | No `preinstall`/`postinstall` scripts, a short list of runtime dependencies, and releases published from CI with [npm provenance](https://docs.npmjs.com/generating-provenance-statements). Verify with `npm audit signatures`. |
-| Silent network access | The CLI only goes online for `import` and `update` with a GitHub source. Bundled skills ship inside the package. |
+| Silent network access | The CLI only goes online for `import` and `update`: GitHub for imported sources, plus one anonymous request from `update` to `registry.npmjs.org` for the latest version number. Bundled skills ship inside the package. No telemetry. |
 
 ### What it can't protect you from
 

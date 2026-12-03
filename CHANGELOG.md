@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `update` now updates starter skills too, so `npx ai-skill-master@latest update` brings a project set up with any older version up to date. Unedited starter skills are updated after a diff; edited ones are kept unless you confirm or pass `--force` (the old copy goes to backup). This works for existing projects as well, because the package ships fingerprints of every released starter skill (`templates/skills-history.json`).
+- `update` lists the starter skills added since your project's version. Interactively you pick from a checklist with the recommended ones ticked; with `--yes`, `--new` installs all of them and `--new debug,review` only those.
+- `update` checks the npm registry and tells you when a newer version of the CLI is out, with the `npx ai-skill-master@latest update` command to use it.
+
+### Changed
+
+- `update` also refreshes the skills list in `AGENTS.md`, and `asm update <name>` accepts starter skills as well as imported ones.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

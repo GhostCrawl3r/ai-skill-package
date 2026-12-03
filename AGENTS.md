@@ -9,6 +9,7 @@ Source of the `ai-skill-master` npm package (CLI `asm`). TypeScript, ESM, Node >
 - `src/`: CLI code (`commands/`, `detect/`, `sources/`, `ui/`). `templates/`: bundled starter skills and `new` templates; these ship in the package.
 - This repo's own `.agents/`, `AGENTS.md` and tool links are for maintainers and are not published (see `files` in `package.json`).
 - Check: `npm run typecheck`, `npm test`, `npm run build`. Try the CLI with `node dist/cli.js <command> --cwd <temp dir>`; never run `init` against this repo.
+- After changing anything in `templates/skills/`, run `npm run skill-history` so `templates/skills-history.json` knows the new content (a test fails until you do). `asm update` relies on it to tell unedited copies from user edits; never remove old entries.
 - Releases go through `npm version` and GitHub Actions only (see the changelog rule). Never `npm publish` locally.
 
 <!-- ai-skill-master:start -->

@@ -23,7 +23,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preversion": "node scripts/changelog.mjs check",
-    "version": "node scripts/changelog.mjs release",
+    "version": "node scripts/changelog.mjs release && node scripts/skill-history.mjs --stage",
+    "skill-history": "node scripts/skill-history.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [

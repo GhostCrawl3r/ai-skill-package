@@ -68,7 +68,7 @@ flowchart LR
 - **17 starter skills** inspired by the most popular community skills (humanizer, grill-me, handoff, spec-driven development), engineering workflows (debug, review, security review), guardrails against destructive actions, and token-saving rules.
 - **Skill generator.** `asm new` builds a correct `SKILL.md` from four templates, with a live description counter and edit-in-your-editor.
 - **Import from anywhere.** GitHub repos, subfolders, tags, URLs, Claude plugin marketplaces, or local folders. No git needed.
-- **Updates with diffs.** A lock file tracks where each imported skill came from; `asm update` shows what changed and protects your local edits.
+- **One-command updates.** `npx ai-skill-master@latest update` updates starter and imported skills with a diff first, protects your local edits, and offers the skills added since your version.
 - **Safe by default.** Previews every change as a file tree, never deletes, backs up anything it replaces, has `--dry-run`, and refuses to write outside your project.
 - **Windows-friendly.** Real symlinks with Developer Mode; junctions and stub files without it.
 - **Scriptable.** Every prompt has a flag, so it runs in CI with `--yes`.
@@ -263,16 +263,30 @@ asm import ../shared/team-skills               # a local folder
 - Before anything is installed, you see each skill's full `SKILL.md`, any bundled scripts are flagged, and you confirm.
 - Name clashes ask you to rename, keep the existing skill, or replace it (the old copy goes to backup).
 
-### Keeping imported skills up to date
+## Updating
 
-Every import is recorded in `.agents/skills-lock.json` with its source, ref, commit and a content hash. Commit this file so your team gets the same versions.
+Set up with an older version? One command brings the project up to date:
 
 ```bash
-asm update            # check everything
-asm update grilling   # or one skill
+npx ai-skill-master@latest update
 ```
 
-`update` downloads the source, shows a diff of what changed, and asks before applying it. If you've edited a skill locally, it tells you and won't overwrite your edits without confirmation (or `--force` in CI).
+<sub>Use `@latest` so `npx` doesn't reuse an older cached copy. `update` also checks npm and tells you if a newer version is out.</sub>
+
+It does four things, showing a diff and asking before each change:
+
+1. **Starter skills.** Updates each installed starter skill to the version in the package you're running. Copies you haven't edited are updated straight away. Copies you've changed are kept unless you choose to replace them (or pass `--force`), and the old copy goes to backup either way. The package ships a fingerprint of every released version of each starter skill, so this works even for projects set up before `update` covered starter skills.
+2. **New starter skills.** Lists the skills added since your project's version, for example `New since 1.0.0: debug, review, safe-actions…`. In the menu you get a checklist with the recommended ones ticked. With `--yes`, nothing is installed unless you add `--new` (all of them) or `--new debug,review` (just those).
+3. **Imported skills.** Re-downloads each source in `.agents/skills-lock.json`, applies upstream changes, and protects your local edits the same way.
+4. **AGENTS.md.** Refreshes the generated skills list.
+
+```bash
+asm update                    # everything
+asm update grilling humanizer # just these skills
+asm update --yes --new        # in CI or scripts: update and install every new starter skill
+```
+
+Every import is recorded in `.agents/skills-lock.json` with its source, ref, commit and a content hash. Commit this file so your team gets the same versions.
 
 ## Commands
 
@@ -286,7 +300,7 @@ Run `asm` with no arguments for the interactive menu. Every command also works w
 | `asm new [name]` | Create a skill from a template |
 | `asm import [source]` | Import skills from GitHub, a URL or a folder |
 | `asm import --local` | Migrate this repo's existing Claude, Cursor, Copilot and Gemini files |
-| `asm update [skills...]` | Update imported skills, showing a diff first |
+| `asm update [skills...]` | Update starter and imported skills (diff first), offer new starter skills, refresh `AGENTS.md` |
 | `asm list` | Show installed and available skills (`--json` for scripts) |
 | `asm link` | Create or repair the links for each tool |
 | `asm doctor` | Check links, skills and `AGENTS.md`; `--fix` repairs them |
@@ -304,6 +318,7 @@ Run `asm` with no arguments for the interactive menu. Every command also works w
 | `-s, --skills <a,b>` | `init`, `import` | Pick skills by name (`all` for every one) |
 | `-t, --tools <a,b>` | `init`, `link` | `claude`, `cursor`, `copilot`, `gemini`, `codex`, or `all` |
 | `--no-migrate` | `init` | Leave existing tool files alone |
+| `--new [skills]` | `update` | Also install the starter skills added since your version, or only the comma-separated ones given |
 | `-l, --local` | `import` | Migrate this repo instead of importing from a source |
 | `-d, --description <text>` | `new` | Skill description |
 | `-k, --kind <kind>` | `new` | `basic`, `workflow`, `rule`, `scripts` |
@@ -343,7 +358,7 @@ AI-Skill-Master writes to your repo and can download third-party content, so it'
 | --- | --- |
 | **No install scripts** | No `preinstall`/`postinstall`. Installing it runs nothing. |
 | **Small dependency tree** | 7 direct runtime dependencies (15 packages in total), all widely used: `@clack/prompts`, `@clack/core`, `commander`, `picocolors`, `gradient-string`, `yaml`, `tar`. |
-| **Offline unless you ask** | Bundled skills ship in the package. The network is only used by `import` and `update` with a GitHub source. No telemetry. |
+| **Offline unless you ask** | Bundled skills ship in the package. The network is only used by `import` and `update`: GitHub for imported sources, and one anonymous request to the npm registry from `update` to see if a newer version is out. No telemetry. |
 | **Confined writes** | Every write and link is checked to stay inside your project, including through existing symlinks. |
 | **Hardened archive extraction** | 10 MB download cap and 1 MB per file. Paths with `..`, absolute paths and NUL bytes abort the import. Symlinks, hard links and device files are never extracted. Extraction happens in a temp folder that is always removed. |
 | **Nothing is deleted** | Replaced files and edited skills move to `.ai-skill-master/backup/<timestamp>/` (git-ignored). |
@@ -372,7 +387,7 @@ Run it at the repo root for shared skills. Tools that support nested instruction
 <details>
 <summary><b>How do I update the bundled starter skills?</b></summary>
 
-`npx ai-skill-master@latest add <skill> --force` replaces a starter skill with the latest version. Your old copy goes to backup. Imported skills update with `asm update`.
+Run `npx ai-skill-master@latest update`. It updates the starter skills you haven't edited, asks about the ones you have (your old copy goes to backup), and offers the skills added since your version. See [Updating](#updating).
 </details>
 
 <details>

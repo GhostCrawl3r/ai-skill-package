@@ -3,12 +3,19 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 import { run } from '../src/main.js';
+import { netDeps } from '../src/sources/github.js';
 
 export const FIXTURES = fileURLToPath(new URL('./fixtures/', import.meta.url));
 
 const created: string[] = [];
+
+beforeEach(() => {
+  netDeps.fetch = async (url) => {
+    throw new Error(`Network access in tests must be mocked (tried ${url}).`);
+  };
+});
 
 afterEach(async () => {
   while (created.length) await fs.rm(created.pop()!, { recursive: true, force: true });

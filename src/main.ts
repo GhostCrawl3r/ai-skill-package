@@ -85,8 +85,9 @@ export function buildProgram(): Command {
   globals(
     program
       .command('update')
-      .description('check imported skills for upstream changes, show a diff, and apply')
-      .argument('[skills...]', 'skills to update (default: all imported)'),
+      .description('update starter and imported skills (diff first), offer new starter skills, refresh AGENTS.md')
+      .argument('[skills...]', 'skills to update (default: all)')
+      .option('--new [skills]', 'also install starter skills added since your version, or only the comma-separated ones given'),
   ).action((skills: string[], opts) => updateCommand(skills, opts));
 
   globals(

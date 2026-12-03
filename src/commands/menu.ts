@@ -50,7 +50,7 @@ export async function menuCommand(opts: GlobalOptions): Promise<void> {
           { value: 'add', label: 'Add starter skills', hint: 'from the bundled catalog' },
           { value: 'new', label: 'Create a new skill', hint: 'guided template' },
           { value: 'import', label: 'Import skills', hint: 'GitHub repo, URL or folder' },
-          { value: 'update', label: 'Update imported skills', hint: 'shows a diff first' },
+          { value: 'update', label: 'Update skills', hint: 'new starter skills and upstream changes, diff first' },
           { value: 'list', label: 'List skills' },
           { value: 'doctor', label: 'Check links and skills', hint: 'doctor' },
           { value: 'link', label: 'Relink AI tools' },
