@@ -52,4 +52,4 @@ Add an entry to `TOOLS` in `src/tools.ts` (the paths it reads and their link tar
 ## Releasing (maintainers)
 
 1. `npm version <patch|minor|major> -m "Release v%s"`. It fails if `[Unreleased]` in `CHANGELOG.md` is empty; otherwise it moves those notes under the new version and commits them with the bump.
-2. `git push --follow-tags`. The `release` workflow checks the changelog, publishes to npm with provenance, and creates the GitHub release. Never run `npm publish` locally.
+2. `git push --follow-tags`. The `release` workflow checks the changelog, publishes to npm with provenance, and creates the GitHub release with that version's `CHANGELOG.md` section as its notes. Never run `npm publish` locally.

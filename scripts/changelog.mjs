@@ -31,11 +31,29 @@ if (command === 'check') {
   execFileSync('git', ['add', 'CHANGELOG.md']);
   console.log(`CHANGELOG.md: moved [Unreleased] to [${version}] - ${date}.`);
 } else if (command === 'has') {
+  sectionFor(process.argv[3]);
+  console.log(`CHANGELOG.md has a ${process.argv[3]} section.`);
+} else if (command === 'notes') {
   const version = process.argv[3];
-  if (!version || !new RegExp(`^## \\[${version.replace(/\./g, '\\.')}\\]`, 'm').test(text)) fail(`CHANGELOG.md has no section for ${version}.`);
-  console.log(`CHANGELOG.md has a ${version} section.`);
+  const body = sectionFor(version);
+  const date = new RegExp(`^## \\[${escape(version)}\\] - (\\S+)`, 'm').exec(text)?.[1];
+  const link = new RegExp(`^\\[${escape(version)}\\]: (.+)$`, 'm').exec(text)?.[1];
+  const footer = [date && `Released ${date}.`, link?.includes('/compare/') && `[Full diff](${link})`].filter(Boolean).join(' ');
+  process.stdout.write(`${body}\n${footer ? `\n${footer}\n` : ''}`);
 } else {
-  fail('Usage: node scripts/changelog.mjs check | release | has <version>');
+  fail('Usage: node scripts/changelog.mjs check | release | has <version> | notes <version>');
+}
+
+function escape(version) {
+  return version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Body of the `## [version]` section; exits when it is missing or empty. */
+function sectionFor(version) {
+  if (!version) fail('Pass a version, e.g. 1.0.2.');
+  const m = new RegExp(`^## \\[${escape(version)}\\][^\\n]*\\n([\\s\\S]*?)(?=^## \\[|^\\[[^\\]]+\\]: |(?![\\s\\S]))`, 'm').exec(text);
+  if (!m || !m[1].trim()) fail(`CHANGELOG.md has no section for ${version}.`);
+  return m[1].trim();
 }
 
 function fail(message) {

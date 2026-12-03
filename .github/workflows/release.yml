@@ -25,8 +25,8 @@ jobs:
       - run: npm run build
       - name: Check the tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Check CHANGELOG.md has a section for this version
-        run: node scripts/changelog.mjs has "${GITHUB_REF_NAME#v}"
+      - name: Release notes from CHANGELOG.md
+        run: node scripts/changelog.mjs notes "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/notes.md"
       - name: Check whether this version is already on npm
         id: published
         run: |
@@ -39,4 +39,4 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/notes.md

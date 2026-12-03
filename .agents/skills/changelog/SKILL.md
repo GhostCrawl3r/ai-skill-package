@@ -33,7 +33,7 @@ Each entry is one bullet that:
 1. Check that `[Unreleased]` covers everything since the last tag: `git log --oneline $(git describe --tags --abbrev=0)..HEAD`.
 2. Pick the bump by semver: `patch` for fixes, `minor` for new features or flags, `major` for breaking changes to commands, flags or the files written.
 3. Run `npm version <patch|minor|major> -m "Release v%s"`. The `preversion` script fails if `[Unreleased]` is empty; the `version` script moves the entries under `## [x.y.z] - date`, updates the compare links, and stages `CHANGELOG.md` in the release commit.
-4. Run `git push --follow-tags`. GitHub Actions publishes to npm with provenance and creates the GitHub release. Never run `npm publish` locally.
+4. Run `git push --follow-tags`. GitHub Actions publishes to npm with provenance and creates the GitHub release, using the version's `CHANGELOG.md` section as its notes, so write entries for readers of that page. Never run `npm publish` locally.
 5. Verify: the Release workflow passed, `npm view ai-skill-master version` shows the new version, and the GitHub release exists.
 
 ## Checklist before saying a change is done
