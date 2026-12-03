@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/GhostCrawl3r/ai-skill-package/main/assets/banner.svg" alt="AI-Skill-Master: One AGENTS.md. Every AI tool." width="100%">
+<img src="assets/banner.svg" alt="AI-Skill-Master: One AGENTS.md. Every AI tool." width="100%">
 
 <h3>Write your AI instructions once. Claude Code, Cursor, Copilot, Gemini and Codex all follow them.</h3>
 
@@ -81,7 +81,7 @@ npx ai-skill-master
 ```
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/GhostCrawl3r/ai-skill-package/main/assets/demo.svg" alt="AI-Skill-Master terminal UI: detects existing files, picks skills and tools, previews every change" width="820">
+<img src="assets/demo.svg" alt="AI-Skill-Master terminal UI: detects existing files, picks skills and tools, previews every change" width="820">
 </div>
 
 Pick **Set up this project**, choose your starter skills and tools, check the preview, and confirm. That's it: open Claude Code, Cursor, Copilot, Gemini CLI or Codex and your skills are there.
