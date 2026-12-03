@@ -25,6 +25,8 @@ jobs:
       - run: npm run build
       - name: Check the tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - name: Check CHANGELOG.md has a section for this version
+        run: node scripts/changelog.mjs has "${GITHUB_REF_NAME#v}"
       - name: Check whether this version is already on npm
         id: published
         run: |

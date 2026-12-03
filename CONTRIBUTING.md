@@ -46,10 +46,10 @@ Add an entry to `TOOLS` in `src/tools.ts` (the paths it reads and their link tar
 
 - Include tests for every behaviour change, including failure paths.
 - Run `npm run typecheck && npm test` before pushing.
-- Add a line under `## [Unreleased]` in `CHANGELOG.md`.
+- Add a line under `## [Unreleased]` in `CHANGELOG.md`. CI fails pull requests that change `src/`, `templates/` or `package.json` without one. The rules for writing entries are in [`.agents/skills/changelog/SKILL.md`](.agents/skills/changelog/SKILL.md), which AI agents in this repo follow automatically.
 - Keep changes focused; open an issue first for anything large.
 
 ## Releasing (maintainers)
 
-1. Update the version: `npm version <patch|minor|major>`, and move the Unreleased notes in `CHANGELOG.md` under the new version.
-2. `git push --follow-tags`. The `release` workflow publishes to npm with provenance.
+1. `npm version <patch|minor|major> -m "Release v%s"`. It fails if `[Unreleased]` in `CHANGELOG.md` is empty; otherwise it moves those notes under the new version and commits them with the bump.
+2. `git push --follow-tags`. The `release` workflow checks the changelog, publishes to npm with provenance, and creates the GitHub release. Never run `npm publish` locally.

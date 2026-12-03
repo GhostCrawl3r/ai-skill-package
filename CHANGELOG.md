@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Releases require a changelog: `npm version` fails while `[Unreleased]` is empty and moves its entries under the new version, the release workflow refuses to publish a version without a `CHANGELOG.md` section, and pull requests that change `src/`, `templates/` or `package.json` must update `CHANGELOG.md`.
+
 ## [1.0.2] - 2026-12-03
 
 ### Fixed
