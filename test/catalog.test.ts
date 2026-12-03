@@ -9,10 +9,16 @@ const EXPECTED = [
   'brevity',
   'build',
   'compress-prompt',
+  'debug',
+  'explain-codebase',
   'grill-me',
   'handoff',
   'humanizer',
+  'learn',
   'plan',
+  'review',
+  'safe-actions',
+  'security-review',
   'spec',
   'stay-on-topic',
   'testing',
@@ -32,10 +38,14 @@ describe('bundled catalog', async () => {
     expect(skill.description.length).toBeLessThanOrEqual(MAX_DESCRIPTION);
   });
 
-  it('marks token-efficiency as an always-on default', () => {
-    const te = catalog.find((s) => s.id === 'token-efficiency')!;
-    expect(te.alwaysOn).toBe(true);
-    expect(te.isDefault).toBe(true);
+  it.each(['token-efficiency', 'safe-actions'])('marks %s as an always-on default', (id) => {
+    const skill = catalog.find((s) => s.id === id)!;
+    expect(skill.alwaysOn).toBe(true);
+    expect(skill.isDefault).toBe(true);
+  });
+
+  it('pre-selects only the intended skills', () => {
+    expect(catalog.filter((s) => s.isDefault).map((s) => s.id)).toEqual(['grill-me', 'handoff', 'humanizer', 'safe-actions', 'token-efficiency']);
   });
 
   it('rejects unknown skills', async () => {

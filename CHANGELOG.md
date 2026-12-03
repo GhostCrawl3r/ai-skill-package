@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Six starter skills: `safe-actions` (always-on and pre-selected: asks before destructive or hard-to-undo actions and never commits or prints secrets), `debug` (reproduce, one hypothesis at a time, root-cause fix, regression test), `review` (diff and PR review ranked by severity), `security-review`, `learn` (saves corrections as one-line lessons in `AGENTS.md`) and `explain-codebase` (maps an unfamiliar repo and offers to save a summary to `AGENTS.md`).
+- `init --yes` now installs `safe-actions` along with the other default skills. Existing projects can add it with `asm add safe-actions`.
+
 ## [1.0.3] - 2026-12-03
 
 ### Changed

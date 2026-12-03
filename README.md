@@ -65,7 +65,7 @@ flowchart LR
 
 - **One command setup.** `npx ai-skill-master` opens a menu; `init` creates `AGENTS.md`, `.agents/skills` and every link.
 - **Works in existing repos.** Finds your Claude skills and slash commands, Cursor rules, Copilot instructions and prompts, and `CLAUDE.md`/`GEMINI.md`/`.cursorrules`. It converts them, merges them, and backs up the originals.
-- **11 starter skills** inspired by the most popular community skills (humanizer, grill-me, handoff, spec-driven development) plus token-saving rules.
+- **17 starter skills** inspired by the most popular community skills (humanizer, grill-me, handoff, spec-driven development), engineering workflows (debug, review, security review), guardrails against destructive actions, and token-saving rules.
 - **Skill generator.** `asm new` builds a correct `SKILL.md` from four templates, with a live description counter and edit-in-your-editor.
 - **Import from anywhere.** GitHub repos, subfolders, tags, URLs, Claude plugin marketplaces, or local folders. No git needed.
 - **Updates with diffs.** A lock file tracks where each imported skill came from; `asm update` shows what changed and protects your local edits.
@@ -152,6 +152,12 @@ Every bundled skill is original, written for AI-Skill-Master, and inspired by co
 | `grill-me` | Interviews you with about 20 sharp questions (why, who, scope, constraints, failure modes) before any work, then writes a brief to confirm. | Default | `/grill-me I want to build a booking page` |
 | `handoff` | Writes a compact note so a fresh chat or another AI can continue, including what was tried and ruled out. | Default | `/handoff` |
 | `token-efficiency` | Search before reading, read targeted ranges, never re-read or echo big output, answer tersely, suggest a handoff when context gets long. | Always-on, Default | (automatic) |
+| `safe-actions` | Asks before anything destructive or hard to undo (deleting, force-pushing, resetting, dropping data, deploying), prefers reversible options, and never commits or prints secrets. | Always-on, Default | (automatic) |
+| `debug` | Reproduces the bug, tests one hypothesis at a time, fixes the root cause rather than the symptom, and adds a regression test. | | `/debug the login test fails on CI` |
+| `review` | Reviews a diff or PR for bugs, edge cases, breaking changes, missing tests and stale docs, ranked by severity with fixes. | | `/review` |
+| `security-review` | Traces untrusted input to find injection, broken auth, exposed secrets, data leaks and risky dependencies, with severity and fixes. | | `/security-review` |
+| `learn` | Turns a correction into a one-line lesson in `AGENTS.md`, so the next session doesn't repeat the mistake. | | `/learn we use pnpm, not npm` |
+| `explain-codebase` | Maps an unfamiliar repo (stack, layout, entry points, commands, gotchas) and offers to save a short summary to `AGENTS.md`. | | `/explain-codebase` |
 | `spec` | Interviews you and writes `docs/spec.md`, hunting edge cases people forget (time zones, refunds, double bookings, retries). | | `/spec a refund flow` |
 | `plan` | Breaks the spec into small, ordered, verifiable tasks in `docs/plan.md`. | | `/plan` |
 | `build` | Implements the plan one task at a time, verifying each and updating its status, so any session can resume. | | `/build` |

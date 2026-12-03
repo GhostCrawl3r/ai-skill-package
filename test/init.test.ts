@@ -13,7 +13,8 @@ describe('init', () => {
     expect(agents).toContain('## Project');
     expect(agents).toContain(BLOCK_START);
     expect(agents).toContain('**token-efficiency**');
-    for (const skill of ['grill-me', 'handoff', 'humanizer', 'token-efficiency']) {
+    expect(agents).toContain('**safe-actions**');
+    for (const skill of ['grill-me', 'handoff', 'humanizer', 'safe-actions', 'token-efficiency']) {
       expect(exists(root, `.agents/skills/${skill}/SKILL.md`)).toBe(true);
       expect(agents).toContain(skill);
     }
