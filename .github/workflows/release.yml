@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write
-  id-token: write # required for npm provenance
+  id-token: write # npm trusted publishing and provenance
 
 jobs:
   publish:
@@ -25,9 +25,15 @@ jobs:
       - run: npm run build
       - name: Check the tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Check whether this version is already on npm
+        id: published
+        run: |
+          if npm view "$(node -p "require('./package.json').name")@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Authenticates with npm trusted publishing (OIDC); no token needed.
+      - if: steps.published.outputs.skip != 'true'
+        run: npm publish --provenance --access public
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
