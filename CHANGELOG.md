@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-03
+
+### Added
+
+- `init`: scaffolds `AGENTS.md` and `.agents/skills`, links Claude Code, Cursor, GitHub Copilot and Gemini CLI to them (Codex reads them natively), and migrates existing tool files.
+- Interactive main menu with a gradient banner, file-tree previews of every change, and boxed summaries. Every flow also works non-interactively with flags.
+- `new`: guided skill generator with four templates (basic, workflow, always-on rule, with scripts), optional sections, a live description counter, and edit-in-`$EDITOR`.
+- `import`: skills from GitHub (`owner/repo`, subpaths, refs, URLs, Claude plugin marketplaces) or local folders, with archive safety checks and a full preview. `--local` migrates `.claude`, `.cursor`, `.github` and `GEMINI.md` content.
+- `update`: checks imported skills against upstream using `.agents/skills-lock.json`, shows a diff, and protects local edits.
+- `doctor`: checks links, skill frontmatter, description length and the `AGENTS.md` skills list; `--fix` repairs them.
+- `add`, `list`, `link` commands.
+- Windows support: real symlinks with Developer Mode, junctions and stub files without it.
+- Eleven starter skills: humanizer, grill-me, handoff, spec, plan, build, token-efficiency, compress-prompt, brevity, stay-on-topic, testing.
+
+[Unreleased]: https://github.com/GhostCrawl3r/ai-skill-package/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/GhostCrawl3r/ai-skill-package/releases/tag/v1.0.0

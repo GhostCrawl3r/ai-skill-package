@@ -1,0 +1,8 @@
+---
+globs: src/api/**
+alwaysApply: false
+---
+
+# API handlers
+
+Validate every request body with zod before using it.

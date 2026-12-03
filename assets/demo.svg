@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="900" viewBox="0 0 980 900" role="img" aria-labelledby="t d">
+  <title id="t">AI-Skill-Master terminal UI</title>
+  <desc id="d">Running npx ai-skill-master in an existing repo: it detects Claude and Cursor files, asks which to migrate, which starter skills and tools to set up, then previews every file and link before applying.</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7f5af0"/>
+      <stop offset="0.55" stop-color="#2cb67d"/>
+      <stop offset="1" stop-color="#00b4d8"/>
+    </linearGradient>
+    <linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="477" y2="0">
+      <stop offset="0" stop-color="#7f5af0"/>
+      <stop offset="0.55" stop-color="#2cb67d"/>
+      <stop offset="1" stop-color="#00b4d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="900" rx="14" fill="#1e1e2e"/>
+  <rect width="980" height="38" rx="14" fill="#181825"/>
+  <rect y="24" width="980" height="14" fill="#181825"/>
+  <circle cx="24" cy="19" r="6.5" fill="#f38ba8"/>
+  <circle cx="46" cy="19" r="6.5" fill="#f9e2af"/>
+  <circle cx="68" cy="19" r="6.5" fill="#a6e3a1"/>
+  <text x="490" y="24" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="13" fill="#6c7086">~/projects/my-app</text>
+
+  <g transform="translate(46 98)" fill="url(#gw)">
+    <rect x="0" y="7" width="9" height="7"/><rect x="9" y="0" width="9" height="7"/><rect x="18" y="0" width="9" height="14"/><rect x="36" y="0" width="9" height="14"/><rect x="54" y="7" width="9" height="7"/><rect x="63" y="7" width="9" height="7"/><rect x="81" y="0" width="9" height="14"/><rect x="90" y="0" width="9" height="7"/><rect x="108" y="0" width="9" height="14"/><rect x="117" y="7" width="9" height="7"/><rect x="126" y="0" width="9" height="7"/><rect x="144" y="0" width="9" height="14"/><rect x="162" y="0" width="9" height="14"/><rect x="198" y="0" width="9" height="14"/><rect x="234" y="7" width="9" height="7"/><rect x="243" y="7" width="9" height="7"/><rect x="261" y="0" width="9" height="14"/><rect x="270" y="0" width="9" height="7"/><rect x="279" y="7" width="9" height="7"/><rect x="288" y="0" width="9" height="7"/><rect x="297" y="0" width="9" height="14"/><rect x="315" y="7" width="9" height="7"/><rect x="324" y="0" width="9" height="7"/><rect x="333" y="0" width="9" height="14"/><rect x="351" y="0" width="9" height="14"/><rect x="360" y="0" width="9" height="7"/><rect x="378" y="0" width="9" height="7"/><rect x="387" y="0" width="9" height="14"/><rect x="396" y="0" width="9" height="7"/><rect x="414" y="0" width="9" height="14"/><rect x="423" y="0" width="9" height="7"/><rect x="432" y="0" width="9" height="7"/><rect x="450" y="0" width="9" height="14"/><rect x="459" y="0" width="9" height="7"/><rect x="468" y="0" width="9" height="14"/>
+    <rect x="0" y="14" width="9" height="14"/><rect x="9" y="14" width="9" height="7"/><rect x="18" y="14" width="9" height="14"/><rect x="36" y="14" width="9" height="14"/><rect x="81" y="21" width="9" height="7"/><rect x="90" y="14" width="9" height="14"/><rect x="108" y="14" width="9" height="14"/><rect x="126" y="14" width="9" height="14"/><rect x="144" y="14" width="9" height="14"/><rect x="162" y="14" width="9" height="14"/><rect x="171" y="21" width="9" height="7"/><rect x="180" y="21" width="9" height="7"/><rect x="198" y="14" width="9" height="14"/><rect x="207" y="21" width="9" height="7"/><rect x="216" y="21" width="9" height="7"/><rect x="261" y="14" width="9" height="14"/><rect x="279" y="14" width="9" height="7"/><rect x="297" y="14" width="9" height="14"/><rect x="315" y="14" width="9" height="14"/><rect x="324" y="14" width="9" height="7"/><rect x="333" y="14" width="9" height="14"/><rect x="351" y="21" width="9" height="7"/><rect x="360" y="14" width="9" height="14"/><rect x="387" y="14" width="9" height="14"/><rect x="414" y="14" width="9" height="14"/><rect x="423" y="14" width="9" height="14"/><rect x="432" y="21" width="9" height="7"/><rect x="450" y="14" width="9" height="14"/><rect x="459" y="14" width="9" height="7"/><rect x="468" y="21" width="9" height="7"/>
+  </g>
+
+  <g font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="15" fill="#cdd6f4" style="white-space:pre" xml:space="preserve">
+    <text x="28" y="70"><tspan fill="#a6e3a1">$</tspan> npx ai-skill-master</text>
+
+    <text x="46" y="148"><tspan fill="#6c7086">v1.0.0  </tspan><tspan fill="#6c7086" font-style="italic">One AGENTS.md. Every AI tool.</tspan></text>
+
+    <text x="28" y="184" fill="#6c7086">┌</text>
+    <rect x="52" y="170" width="62" height="19" fill="#cdd6f4"/>
+    <text x="58" y="184" fill="#1e1e2e">my-app</text>
+    <text x="28" y="204" fill="#6c7086">│</text>
+    <text x="28" y="224"><tspan fill="#6c7086">│  not set up yet · existing repo: found 2 Claude Code skills, CLAUDE.md, .cursorrules</tspan></text>
+    <text x="28" y="244" fill="#6c7086">│</text>
+    <text x="28" y="264"><tspan fill="#a6e3a1">◇</tspan>  What do you want to do?</text>
+    <text x="28" y="284"><tspan fill="#6c7086">│  Set up this project</tspan></text>
+    <text x="28" y="304" fill="#6c7086">│</text>
+    <text x="28" y="324"><tspan fill="#a6e3a1">◇</tspan>  Which AI tools should read AGENTS.md and .agents/skills?</text>
+    <text x="28" y="344"><tspan fill="#6c7086">│  Claude Code, Cursor, GitHub Copilot, Gemini CLI, OpenAI Codex</tspan></text>
+    <text x="28" y="364" fill="#6c7086">│</text>
+    <text x="28" y="384"><tspan fill="#a6e3a1">◇</tspan>  Bring these into .agents? Originals are moved to .ai-skill-master/backup, never deleted.</text>
+    <text x="28" y="404"><tspan fill="#6c7086">│  deploy, git-commit, CLAUDE.md, .cursorrules</tspan></text>
+    <text x="28" y="424" fill="#6c7086">│</text>
+    <text x="28" y="444"><tspan fill="#a6e3a1">◇</tspan>  Which starter skills do you want?</text>
+    <text x="28" y="464"><tspan fill="#6c7086">│  grill-me, handoff, humanizer, token-efficiency</tspan></text>
+    <text x="28" y="484" fill="#6c7086">│</text>
+    <text x="28" y="504"><tspan fill="#a6e3a1">◇</tspan>  Project setup <tspan fill="#6c7086">──────────────────────────────────────────────╮</tspan></text>
+    <text x="28" y="524"><tspan fill="#6c7086">│  ├── </tspan><tspan font-weight="700">.agents/</tspan></text>
+    <text x="28" y="544"><tspan fill="#6c7086">│  │   └── </tspan><tspan font-weight="700">skills/</tspan></text>
+    <text x="28" y="564"><tspan fill="#6c7086">│  │       ├── </tspan><tspan font-weight="700">deploy/</tspan><tspan fill="#6c7086"> … </tspan><tspan fill="#a6e3a1">+ new</tspan></text>
+    <text x="28" y="584"><tspan fill="#6c7086">│  │       ├── </tspan><tspan font-weight="700">git-commit/</tspan><tspan fill="#6c7086"> … </tspan><tspan fill="#a6e3a1">+ new</tspan></text>
+    <text x="28" y="604"><tspan fill="#6c7086">│  │       ├── </tspan><tspan font-weight="700">grill-me/</tspan><tspan fill="#6c7086"> … </tspan><tspan fill="#a6e3a1">+ new</tspan></text>
+    <text x="28" y="624"><tspan fill="#6c7086">│  │       └── </tspan><tspan font-weight="700">token-efficiency/</tspan><tspan fill="#6c7086"> … </tspan><tspan fill="#a6e3a1">+ new</tspan></text>
+    <text x="28" y="644"><tspan fill="#6c7086">│  ├── </tspan><tspan font-weight="700">.claude/</tspan></text>
+    <text x="28" y="664"><tspan fill="#6c7086">│  │   ├── </tspan><tspan font-weight="700">commands/</tspan> <tspan fill="#6c7086">- empty folder</tspan></text>
+    <text x="28" y="684"><tspan fill="#6c7086">│  │   └── </tspan>skills <tspan fill="#89dceb">-&gt; link to</tspan><tspan fill="#6c7086"> .agents/skills</tspan></text>
+    <text x="28" y="704"><tspan fill="#6c7086">│  ├── </tspan>.cursorrules <tspan fill="#f9e2af">! moved to backup</tspan></text>
+    <text x="28" y="724"><tspan fill="#6c7086">│  ├── </tspan>AGENTS.md <tspan fill="#a6e3a1">+ new</tspan></text>
+    <text x="28" y="744"><tspan fill="#6c7086">│  ├── </tspan>CLAUDE.md <tspan fill="#89dceb">-&gt; link to</tspan><tspan fill="#6c7086"> AGENTS.md (original backed up)</tspan></text>
+    <text x="28" y="764"><tspan fill="#6c7086">│  └── </tspan>GEMINI.md <tspan fill="#89dceb">-&gt; link to</tspan><tspan fill="#6c7086"> AGENTS.md</tspan></text>
+    <text x="28" y="784" fill="#6c7086">├────────────────────────────────────────────────────────────╯</text>
+    <text x="28" y="804" fill="#6c7086">│</text>
+    <text x="28" y="824"><tspan fill="#89dceb">◆</tspan>  Apply these changes?</text>
+    <text x="28" y="844"><tspan fill="#89dceb">│</tspan>  <tspan fill="#a6e3a1">●</tspan> Yes <tspan fill="#6c7086">/ ○ No</tspan></text>
+    <text x="28" y="864" fill="#89dceb">└</text>
+  </g>
+</svg>

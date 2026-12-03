@@ -1,0 +1,7 @@
+---
+description: TypeScript code style
+globs: src/**/*.ts
+alwaysApply: true
+---
+
+Use 2-space indentation and named exports.

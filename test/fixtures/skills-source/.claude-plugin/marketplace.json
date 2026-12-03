@@ -1,0 +1,4 @@
+{
+  "name": "test-marketplace",
+  "plugins": [{ "name": "test-pack", "source": "./skills" }]
+}

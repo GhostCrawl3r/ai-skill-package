@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">AI-Skill-Master</title>
+  <desc id="desc">One AGENTS.md. Every AI tool. Claude Code, Cursor, GitHub Copilot, Gemini CLI and Codex share one set of skills.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0b1e"/>
+      <stop offset="1" stop-color="#111a2b"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7f5af0"/>
+      <stop offset="0.55" stop-color="#2cb67d"/>
+      <stop offset="1" stop-color="#00b4d8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7f5af0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7f5af0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+  <circle cx="240" cy="70" r="260" fill="url(#glow)"/>
+  <circle cx="1120" cy="320" r="220" fill="url(#glow)" opacity="0.6"/>
+
+  <!-- hub: AGENTS.md with spokes to each tool -->
+  <g transform="translate(985 178)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+    <g stroke="url(#brand)" stroke-width="2" stroke-opacity="0.7" fill="none">
+      <path d="M0 0 L-150 -110"/>
+      <path d="M0 0 L130 -110"/>
+      <path d="M0 0 L190 0"/>
+      <path d="M0 0 L130 110"/>
+      <path d="M0 0 L-150 110"/>
+    </g>
+    <rect x="-78" y="-26" width="156" height="52" rx="12" fill="#16132e" stroke="url(#brand)" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-weight="700">AGENTS.md</text>
+    <g fill="#1b1833" stroke="#3b3566" stroke-width="1.5">
+      <rect x="-222" y="-134" width="144" height="40" rx="20"/>
+      <rect x="66" y="-134" width="128" height="40" rx="20"/>
+      <rect x="150" y="-20" width="110" height="40" rx="20"/>
+      <rect x="66" y="94" width="128" height="40" rx="20"/>
+      <rect x="-222" y="94" width="144" height="40" rx="20"/>
+    </g>
+    <g fill="#d7d3f5" text-anchor="middle">
+      <text x="-150" y="-109">Claude Code</text>
+      <text x="130" y="-109">Cursor</text>
+      <text x="205" y="5">Codex</text>
+      <text x="130" y="119">Gemini CLI</text>
+      <text x="-150" y="119">Copilot</text>
+    </g>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="80" y="150" font-size="76" font-weight="800" fill="url(#brand)" letter-spacing="-1.5">AI-Skill-Master</text>
+    <text x="82" y="200" font-size="30" font-weight="600" fill="#ffffff">One AGENTS.md. Every AI tool.</text>
+    <text x="82" y="240" font-size="19" fill="#a7a3c7">Scaffold, link, create, import and update agent skills</text>
+    <text x="82" y="266" font-size="19" fill="#a7a3c7">from one beautiful terminal UI.</text>
+  </g>
+  <g transform="translate(82 296)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <rect x="0" y="0" width="300" height="40" rx="10" fill="#0a0918" stroke="#2cb67d" stroke-opacity="0.6"/>
+    <text x="16" y="26" fill="#2cb67d">$</text>
+    <text x="34" y="26" fill="#ffffff">npx ai-skill-master</text>
+  </g>
+</svg>

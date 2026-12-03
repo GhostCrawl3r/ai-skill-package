@@ -1,0 +1,74 @@
+{
+  "name": "ai-skill-master",
+  "version": "1.0.0",
+  "description": "One AGENTS.md, every AI tool. Scaffold AGENTS.md and .agents/skills, link Claude, Cursor, Copilot, Gemini and Codex to them, and create, import and update agent skills from a polished terminal UI.",
+  "type": "module",
+  "bin": {
+    "ai-skill-master": "dist/cli.js",
+    "asm": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "agents-md",
+    "agents",
+    "ai",
+    "ai-skills",
+    "skill-md",
+    "agent-skills",
+    "claude",
+    "claude-code",
+    "cursor",
+    "copilot",
+    "github-copilot",
+    "gemini",
+    "codex",
+    "llm",
+    "prompts",
+    "cli"
+  ],
+  "author": "GhostCrawl3r",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GhostCrawl3r/ai-skill-package.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GhostCrawl3r/ai-skill-package/issues"
+  },
+  "homepage": "https://github.com/GhostCrawl3r/ai-skill-package#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@clack/core": "^1.6.0",
+    "@clack/prompts": "^1.9.0",
+    "commander": "^15.1.0",
+    "gradient-string": "^3.0.0",
+    "picocolors": "^1.1.1",
+    "tar": "^8.1.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
